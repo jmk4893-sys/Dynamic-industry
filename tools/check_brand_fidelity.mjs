@@ -29,6 +29,7 @@ import { chromium } from 'playwright';
 import { readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { browserPath } from './pw_browser.mjs';
 
 const REF = process.argv[2] || 'out/brand-reference.png';
 const TOL = 12;          // 침식 1 px 에서의 픽셀당 허용 RGB 거리
@@ -62,7 +63,8 @@ print(json.dumps({
 }))`], { encoding: 'utf8' }));
 
 const png = readFileSync(resolve(REF));
-const browser = await chromium.launch({ args: ['--force-device-scale-factor=1'] });
+const browser = await chromium.launch({
+  executablePath: browserPath(), args: ['--force-device-scale-factor=1'] });
 const page = await browser.newPage();
 
 // 원본 크기를 브라우저에서 읽고, 같은 크기로 SVG 를 그린다.
