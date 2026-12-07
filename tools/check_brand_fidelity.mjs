@@ -29,6 +29,7 @@ import { chromium } from 'playwright';
 import { readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { browserPath } from './pw_browser.mjs';
 
 const REF = process.argv[2] || 'out/brand-reference.png';
 const TOL = 12;          // 침식 1 px 에서의 픽셀당 허용 RGB 거리
@@ -54,7 +55,6 @@ if (!existsSync(REF)) {
 /** brand.py 에서 경로와 색을 그대로 읽어 온다 — 여기서 다시 적지 않는다. */
 const brand = JSON.parse(execFileSync('python3', ['-c', `
 import json, sys
-import { browserPath } from './pw_browser.mjs';
 sys.path.insert(0, 'src')
 from pv_preprocess import brand
 print(json.dumps({
